@@ -37,11 +37,20 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
     }
   }
 
-  function fillDemoAccount(demoEmail: string) {
+  async function fillDemoAccount(demoEmail: string) {
     setMode('login');
     setEmail(demoEmail);
     setPassword('BookVerse2026!');
     setError('');
+    setLoading(true);
+    try {
+      const res = await api.login(demoEmail, 'BookVerse2026!');
+      onAuthenticated(res.member);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication failed.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (

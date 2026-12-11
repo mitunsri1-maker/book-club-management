@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import JSZip from 'jszip';
 import { Download, FileCode2, Copy, Check } from 'lucide-react';
-import { api } from '../api/client';
+import { api, bundledJavaFiles } from '../api/client';
+import { localStore } from '../api/localStore';
 import type { DashboardPayload, Meeting } from '../types/bookverse';
 
 interface ReportsViewProps {
@@ -45,6 +47,51 @@ export function ReportsView({ dashboard, meetings, onToast }: ReportsViewProps) 
     setTimeout(() => setCopied(false), 1800);
   }
 
+  async function handleDownloadCsv() {
+    try {
+      const res = await fetch('/api/reports/csv');
+      if (res.ok && (res.headers.get('content-type') || '').includes('text/csv')) {
+        const blob = await res.blob();
+        triggerDownload(blob, 'bookverse-report.csv');
+        return;
+      }
+    } catch {
+      // fallback
+    }
+    triggerDownload(new Blob([localStore.exportCsv()], { type: 'text/csv;charset=utf-8' }), 'bookverse-report.csv');
+  }
+
+  async function handleDownloadZip() {
+    try {
+      const res = await fetch('/api/download-project');
+      if (res.ok && (res.headers.get('content-type') || '').includes('application/zip')) {
+        const blob = await res.blob();
+        triggerDownload(blob, 'BookVerse-JavaFX-MySQL.zip');
+        return;
+      }
+    } catch {
+      // fallback
+    }
+    const zip = new JSZip();
+    const root = zip.folder('BookVerse');
+    for (const [key, content] of Object.entries(bundledJavaFiles)) {
+      root?.file(key.replace(/^\/BookVerse\//, ''), content);
+    }
+    const blob = await zip.generateAsync({ type: 'blob' });
+    triggerDownload(blob, 'BookVerse-JavaFX-MySQL.zip');
+  }
+
+  function triggerDownload(blob: Blob, filename: string) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -58,22 +105,22 @@ export function ReportsView({ dashboard, meetings, onToast }: ReportsViewProps) 
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <a
-            href="/api/reports/csv"
-            download="bookverse-report.csv"
+          <button
+            type="button"
+            onClick={handleDownloadCsv}
             className="px-4 py-2 text-xs font-medium rounded-lg bg-[#1B2532] border border-white/[0.12] text-[#F5F0E8] hover:border-[#E7A65B] inline-flex items-center gap-2 whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Analytics CSV</span>
-          </a>
-          <a
-            href="/api/download-project"
-            download="BookVerse-JavaFX-MySQL.zip"
+          </button>
+          <button
+            type="button"
+            onClick={handleDownloadZip}
             className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#E7A65B] text-[#0D1117] hover:bg-[#eeb46e] inline-flex items-center gap-2 whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download JavaFX Maven ZIP</span>
-          </a>
+          </button>
         </div>
       </div>
 

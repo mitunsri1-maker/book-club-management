@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
+import JSZip from 'jszip';
 import { Save, Shield, Database } from 'lucide-react';
-import { api } from '../api/client';
+import { api, bundledJavaFiles } from '../api/client';
 import type { Member } from '../types/bookverse';
 
 interface SettingsViewProps {
@@ -50,6 +51,40 @@ export function SettingsView({ currentMember, onMemberUpdated, onToast }: Settin
     } catch (err) {
       onToast(err instanceof Error ? err.message : 'Password change failed', true);
     }
+  }
+
+  async function handleDownloadZip() {
+    try {
+      const res = await fetch('/api/download-project');
+      if (res.ok && (res.headers.get('content-type') || '').includes('application/zip')) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'BookVerse-JavaFX-MySQL.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        return;
+      }
+    } catch {
+      // fallback to bundled client ZIP
+    }
+    const zip = new JSZip();
+    const root = zip.folder('BookVerse');
+    for (const [key, content] of Object.entries(bundledJavaFiles)) {
+      root?.file(key.replace(/^\/BookVerse\//, ''), content);
+    }
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'BookVerse-JavaFX-MySQL.zip';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   }
 
   return (
@@ -162,13 +197,13 @@ export function SettingsView({ currentMember, onMemberUpdated, onToast }: Settin
 cd BookVerse
 mvn clean javafx:run`}
             </pre>
-            <a
-              href="/api/download-project"
-              download="BookVerse-JavaFX-MySQL.zip"
+            <button
+              type="button"
+              onClick={handleDownloadZip}
               className="inline-block text-xs font-medium text-[#E7A65B] hover:underline"
             >
               Download full BookVerse Maven project (.zip)
-            </a>
+            </button>
           </div>
         </div>
       </div>
