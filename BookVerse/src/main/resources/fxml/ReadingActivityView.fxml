@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bookverse.controller.ReadingActivityController"
+      spacing="20">
+
+    <VBox spacing="14" HBox.hgrow="ALWAYS">
+        <Label text="Reading Activity" styleClass="page-title"/>
+        <TableView fx:id="activityTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colMember" text="Member" prefWidth="150"/>
+                <TableColumn fx:id="colBook" text="Book" prefWidth="190"/>
+                <TableColumn fx:id="colProgress" text="Progress" prefWidth="140"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="130"/>
+                <TableColumn fx:id="colNotes" text="Notes" prefWidth="220"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox spacing="12" prefWidth="330" styleClass="card">
+        <Label text="Log Your Reading" styleClass="section-heading"/>
+        <ComboBox fx:id="bookCombo" promptText="Choose a Book" maxWidth="Infinity"/>
+        <TextField fx:id="pagesReadField" promptText="Pages Read"/>
+        <ComboBox fx:id="statusCombo" maxWidth="Infinity"/>
+        <TextArea fx:id="notesArea" promptText="Reading reflections or bookmark note..." prefRowCount="4" wrapText="true"/>
+        <Button text="Save Progress" onAction="#handleLogProgress" maxWidth="Infinity" styleClass="primary-btn"/>
+    </VBox>
+</HBox>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bookverse.controller.MeetingController"
+      spacing="20">
+
+    <!-- Meetings Schedule Table -->
+    <VBox spacing="14" HBox.hgrow="ALWAYS">
+        <Label text="Club Meetings &amp; Salons" styleClass="page-title"/>
+        <TableView fx:id="meetingTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTitle" text="Meeting Title" prefWidth="180"/>
+                <TableColumn fx:id="colBook" text="Featured Book" prefWidth="160"/>
+                <TableColumn fx:id="colDate" text="Date &amp; Time" prefWidth="135"/>
+                <TableColumn fx:id="colLocation" text="Location" prefWidth="140"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                <TableColumn fx:id="colAttendees" text="RSVPs" prefWidth="70"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Meeting Editor & Attendance Roster -->
+    <VBox spacing="10" prefWidth="360" styleClass="card">
+        <Label text="Schedule &amp; Attendance" styleClass="section-heading"/>
+        <ComboBox fx:id="bookCombo" promptText="Select Featured Book" maxWidth="Infinity"/>
+        <TextField fx:id="meetingTitleField" promptText="Meeting Title"/>
+        <HBox spacing="10">
+            <DatePicker fx:id="meetingDatePicker" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="meetingTimeField" promptText="18:30" prefWidth="90"/>
+        </HBox>
+        <TextField fx:id="locationField" promptText="Location or Video Salon Link"/>
+        <ComboBox fx:id="statusCombo" maxWidth="Infinity"/>
+        <TextArea fx:id="descriptionArea" promptText="Agenda &amp; reading chapters..." prefRowCount="3" wrapText="true"/>
+
+        <HBox spacing="8">
+            <Button text="Save" onAction="#handleSaveMeeting" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="primary-btn"/>
+            <Button text="Cancel" onAction="#handleCancelMeeting" styleClass="secondary-btn"/>
+            <Button text="Delete" onAction="#handleDeleteMeeting" styleClass="danger-btn"/>
+        </HBox>
+
+        <Separator opacity="0.15"/>
+        <Label text="Member Attendance Roster" styleClass="item-title"/>
+        <HBox spacing="8">
+            <ComboBox fx:id="registerMemberCombo" promptText="Select member..." HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Register" onAction="#handleRegisterMember" styleClass="secondary-btn"/>
+        </HBox>
+        <ListView fx:id="attendeesListView" prefHeight="130"/>
+        <HBox spacing="8">
+            <Button text="Mark Attended" onAction="#handleMarkAttended" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="secondary-btn"/>
+            <Button text="Clear" onAction="#handleClearForm" styleClass="secondary-btn"/>
+        </HBox>
+    </VBox>
+</HBox>

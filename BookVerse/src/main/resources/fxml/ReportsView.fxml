@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bookverse.controller.ReportsController"
+      spacing="20">
+
+    <HBox alignment="CENTER_LEFT" spacing="14">
+        <VBox spacing="4">
+            <Label text="Community Reports" styleClass="page-title"/>
+            <Label fx:id="summaryMetricsLabel" text="Loading analytics..." styleClass="item-meta"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Export CSV Report" onAction="#handleExportCsv" styleClass="primary-btn"/>
+    </HBox>
+
+    <VBox spacing="12" VBox.vgrow="ALWAYS" styleClass="card">
+        <Label text="Genre Distribution Across Catalogue" styleClass="section-heading"/>
+        <BarChart fx:id="genreDistributionChart" VBox.vgrow="ALWAYS" legendVisible="false">
+            <xAxis><CategoryAxis label="Genre"/></xAxis>
+            <yAxis><NumberAxis label="Number of Books"/></yAxis>
+        </BarChart>
+    </VBox>
+</VBox>

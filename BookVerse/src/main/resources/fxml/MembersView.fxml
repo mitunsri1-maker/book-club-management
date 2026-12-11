@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bookverse.controller.MemberController"
+      spacing="20">
+
+    <!-- Member Directory Table -->
+    <VBox spacing="14" HBox.hgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Community Members" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search name, email, phone..." prefWidth="250" onKeyReleased="#handleSearch"/>
+        </HBox>
+
+        <TableView fx:id="memberTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colName" text="Full Name" prefWidth="170"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="210"/>
+                <TableColumn fx:id="colRole" text="Role" prefWidth="90"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="colJoined" text="Joined" prefWidth="110"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Member CRUD & Activity Panel -->
+    <VBox spacing="12" prefWidth="340" styleClass="card">
+        <Label text="Member Record" styleClass="section-heading"/>
+        <TextField fx:id="nameField" promptText="Full Name"/>
+        <TextField fx:id="emailField" promptText="Email Address"/>
+        <TextField fx:id="phoneField" promptText="Phone Number"/>
+        <PasswordField fx:id="passwordField" promptText="Password (for new member)"/>
+        <HBox spacing="10">
+            <ComboBox fx:id="roleCombo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ComboBox fx:id="statusCombo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+        <DatePicker fx:id="joinDatePicker" maxWidth="Infinity"/>
+        <TextArea fx:id="bioArea" promptText="Reader bio &amp; favorite genres" prefRowCount="3" wrapText="true"/>
+        <Label fx:id="detailStatsLabel" text="Select a member to inspect activity." styleClass="item-meta" wrapText="true"/>
+
+        <HBox spacing="8">
+            <Button text="Add" onAction="#handleAddMember" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="primary-btn"/>
+            <Button text="Update" onAction="#handleUpdateMember" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="secondary-btn"/>
+        </HBox>
+        <HBox spacing="8">
+            <Button text="Delete" onAction="#handleDeleteMember" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="danger-btn"/>
+            <Button text="Clear" onAction="#handleClearForm" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="secondary-btn"/>
+        </HBox>
+    </VBox>
+</HBox>

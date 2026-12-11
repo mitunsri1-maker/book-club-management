@@ -1,0 +1,354 @@
+{
+  "counters": {
+    "member": 5,
+    "book": 6,
+    "meeting": 4,
+    "discussion": 4,
+    "reply": 3,
+    "activity": 5
+  },
+  "members": [
+    {
+      "memberId": 1,
+      "fullName": "Elena Rostova",
+      "email": "admin@bookverse.club",
+      "phone": "+1-415-555-0101",
+      "passwordHash": "b7ddc6692034b9dec85b7295efde825e:985d3d8c80c0e1b3681eb48c9822fad9c57f800c9208a08aa01c046a66aadd27a000d62da7b34c5dbfca941fe2efe6448749c4c49c4280c0ccb392bf0e0b3a2a",
+      "role": "ADMIN",
+      "membershipDate": "2025-09-01",
+      "membershipStatus": "Active",
+      "bio": "Club founder and literary curator. Drawn to architectural fiction and essays."
+    },
+    {
+      "memberId": 2,
+      "fullName": "Julian Vance",
+      "email": "julian@bookverse.club",
+      "phone": "+1-415-555-0102",
+      "passwordHash": "b7ddc6692034b9dec85b7295efde825e:985d3d8c80c0e1b3681eb48c9822fad9c57f800c9208a08aa01c046a66aadd27a000d62da7b34c5dbfca941fe2efe6448749c4c49c4280c0ccb392bf0e0b3a2a",
+      "role": "MEMBER",
+      "membershipDate": "2025-09-14",
+      "membershipStatus": "Active",
+      "bio": "Maritime history enthusiast and evening salon host."
+    },
+    {
+      "memberId": 3,
+      "fullName": "Clara Lindqvist",
+      "email": "clara@bookverse.club",
+      "phone": "+1-415-555-0103",
+      "passwordHash": "b7ddc6692034b9dec85b7295efde825e:985d3d8c80c0e1b3681eb48c9822fad9c57f800c9208a08aa01c046a66aadd27a000d62da7b34c5dbfca941fe2efe6448749c4c49c4280c0ccb392bf0e0b3a2a",
+      "role": "MEMBER",
+      "membershipDate": "2025-10-03",
+      "membershipStatus": "Active",
+      "bio": "Botanist and slow-reading advocate."
+    },
+    {
+      "memberId": 4,
+      "fullName": "Marcus Thorne",
+      "email": "marcus@bookverse.club",
+      "phone": "+1-415-555-0104",
+      "passwordHash": "b7ddc6692034b9dec85b7295efde825e:985d3d8c80c0e1b3681eb48c9822fad9c57f800c9208a08aa01c046a66aadd27a000d62da7b34c5dbfca941fe2efe6448749c4c49c4280c0ccb392bf0e0b3a2a",
+      "role": "MEMBER",
+      "membershipDate": "2025-11-19",
+      "membershipStatus": "Active",
+      "bio": "Speculative fiction reader and amateur cartographer."
+    },
+    {
+      "memberId": 5,
+      "fullName": "Sora Takahashi",
+      "email": "sora@bookverse.club",
+      "phone": "+1-415-555-0105",
+      "passwordHash": "b7ddc6692034b9dec85b7295efde825e:985d3d8c80c0e1b3681eb48c9822fad9c57f800c9208a08aa01c046a66aadd27a000d62da7b34c5dbfca941fe2efe6448749c4c49c4280c0ccb392bf0e0b3a2a",
+      "role": "MEMBER",
+      "membershipDate": "2026-01-08",
+      "membershipStatus": "Active",
+      "bio": "Classical pianist exploring modernist drama."
+    }
+  ],
+  "books": [
+    {
+      "bookId": 1,
+      "title": "The Midnight Conservatory",
+      "author": "Alistair Finch",
+      "genre": "Literary Fiction",
+      "isbn": "978-0-14-312774-1",
+      "description": "An astronomer inherits a Victorian glasshouse where celestial charts bloom across frosted panes, forcing three estranged siblings to decipher their late father’s ledger.",
+      "publicationYear": 2024,
+      "coverImage": "/src/assets/images/cover_midnight_archive_1796975525568.jpg",
+      "readingStatus": "Currently Reading",
+      "totalPages": 342,
+      "createdAt": "2026-11-01T10:00:00Z"
+    },
+    {
+      "bookId": 2,
+      "title": "Echoes of Babel",
+      "author": "Miriam Solis",
+      "genre": "Philosophy",
+      "isbn": "978-0-38-554602-7",
+      "description": "A meditation on memory, stone libraries, and the architecture of forgotten languages across six subterranean archives.",
+      "publicationYear": 2023,
+      "coverImage": "/src/assets/images/cover_echoes_babel_1796975525835.jpg",
+      "readingStatus": "Completed",
+      "totalPages": 296,
+      "createdAt": "2026-10-14T10:00:00Z"
+    },
+    {
+      "bookId": 3,
+      "title": "The Salt Meridian",
+      "author": "Henrik Lindholm",
+      "genre": "Historical Fiction",
+      "isbn": "978-0-59-331819-5",
+      "description": "Two navigators chart an unmapped archipelago during the winter solstice of 1889 armed with a brass astrolabe and conflicting diaries.",
+      "publicationYear": 2025,
+      "coverImage": "/src/assets/images/cover_salt_meridian_1796975527382.jpg",
+      "readingStatus": "Currently Reading",
+      "totalPages": 410,
+      "createdAt": "2026-11-12T10:00:00Z"
+    },
+    {
+      "bookId": 4,
+      "title": "A Botanist's Almanac",
+      "author": "Claire Beaumont",
+      "genre": "Essays & Nature",
+      "isbn": "978-0-80-215842-0",
+      "description": "Twelve seasonal dispatches on pressed ginkgo leaves, urban moss, and the quiet discipline of observational notebooks.",
+      "publicationYear": 2022,
+      "coverImage": "/src/assets/images/cover_botanist_almanac_1796975526253.jpg",
+      "readingStatus": "Completed",
+      "totalPages": 224,
+      "createdAt": "2026-09-28T10:00:00Z"
+    },
+    {
+      "bookId": 5,
+      "title": "Silent Cartography",
+      "author": "Devon Aris",
+      "genre": "Speculative Fiction",
+      "isbn": "978-1-25-082714-2",
+      "description": "Alpine surveyors discover a mountain range that shifts elevation whenever its peaks are spoken aloud.",
+      "publicationYear": 2025,
+      "coverImage": "/src/assets/images/cover_silent_cartography_1796975528605.jpg",
+      "readingStatus": "Not Started",
+      "totalPages": 368,
+      "createdAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "bookId": 6,
+      "title": "The Glass Symphony",
+      "author": "Nadia Kovalenko",
+      "genre": "Modernist Drama",
+      "isbn": "978-0-37-453891-0",
+      "description": "A conservatory quartet rehearses an unfinished score through one candlelit autumn in Prague.",
+      "publicationYear": 2021,
+      "coverImage": "/src/assets/images/cover_glass_symphony_1796975529461.jpg",
+      "readingStatus": "Completed",
+      "totalPages": 254,
+      "createdAt": "2026-08-20T10:00:00Z"
+    }
+  ],
+  "meetings": [
+    {
+      "meetingId": 1,
+      "bookId": 1,
+      "meetingTitle": "Winter Solstice Conservatory Salon",
+      "meetingDate": "2026-12-18",
+      "meetingTime": "19:00",
+      "location": "Atrium Reading Room & Zoom",
+      "description": "Chapters 1–8 discussion: light motifs, glasshouse symbolism, and the astronomer’s ledger.",
+      "status": "Upcoming",
+      "attendees": [
+        {
+          "memberId": 1,
+          "attended": true
+        },
+        {
+          "memberId": 2,
+          "attended": false
+        },
+        {
+          "memberId": 3,
+          "attended": false
+        },
+        {
+          "memberId": 4,
+          "attended": false
+        }
+      ]
+    },
+    {
+      "meetingId": 2,
+      "bookId": 3,
+      "meetingTitle": "Astrolabe & Horizon Roundtable",
+      "meetingDate": "2026-12-27",
+      "meetingTime": "18:30",
+      "location": "Harbor House Library",
+      "description": "Exploring maritime cartography and dual-perspective narration.",
+      "status": "Upcoming",
+      "attendees": [
+        {
+          "memberId": 1,
+          "attended": false
+        },
+        {
+          "memberId": 2,
+          "attended": false
+        },
+        {
+          "memberId": 5,
+          "attended": false
+        }
+      ]
+    },
+    {
+      "meetingId": 3,
+      "bookId": 5,
+      "meetingTitle": "New Year Speculative Preview",
+      "meetingDate": "2027-01-09",
+      "meetingTime": "17:30",
+      "location": "Virtual Literary Salon",
+      "description": "Opening chapters read-along and map analysis for Silent Cartography.",
+      "status": "Upcoming",
+      "attendees": [
+        {
+          "memberId": 4,
+          "attended": false
+        }
+      ]
+    },
+    {
+      "meetingId": 4,
+      "bookId": 2,
+      "meetingTitle": "Architecture of Babel Retrospective",
+      "meetingDate": "2026-11-22",
+      "meetingTime": "18:00",
+      "location": "Mercantile Reading Room",
+      "description": "Closing reflections on Miriam Solis's architectural metaphors and memory.",
+      "status": "Completed",
+      "attendees": [
+        {
+          "memberId": 1,
+          "attended": true
+        },
+        {
+          "memberId": 2,
+          "attended": true
+        },
+        {
+          "memberId": 3,
+          "attended": true
+        },
+        {
+          "memberId": 4,
+          "attended": true
+        }
+      ]
+    }
+  ],
+  "discussions": [
+    {
+      "discussionId": 1,
+      "memberId": 1,
+      "meetingId": 1,
+      "topic": "Why the glasshouse serves as an unreliable sanctuary",
+      "message": "Finch frames the conservatory not as an escape from winter, but as a lens that magnifies every unspoken tension between the siblings.",
+      "likesCount": 7,
+      "createdAt": "2026-12-08T18:20:00Z",
+      "replies": [
+        {
+          "replyId": 1,
+          "memberId": 2,
+          "replyText": "Agreed—especially the scene where frost fractures the skylight right as the ledger is opened.",
+          "createdAt": "2026-12-08T19:05:00Z"
+        },
+        {
+          "replyId": 2,
+          "memberId": 5,
+          "replyText": "It reminded me of chamber music where silence carries as much weight as the chords.",
+          "createdAt": "2026-12-09T09:12:00Z"
+        }
+      ]
+    },
+    {
+      "discussionId": 2,
+      "memberId": 3,
+      "meetingId": 1,
+      "topic": "Botanical accuracy in Chapter Four",
+      "message": "Notice how the nocturnal jasmine blooms only when the observatory dome opens—an intentional parallel to memory surfacing in darkness.",
+      "likesCount": 5,
+      "createdAt": "2026-12-07T14:40:00Z",
+      "replies": []
+    },
+    {
+      "discussionId": 3,
+      "memberId": 2,
+      "meetingId": 2,
+      "topic": "Celestial navigation vs. intuition in Part I",
+      "message": "Lindholm contrasts brass astrolabes with oral seamanship. Which compass do you trust more as the fog settles in Chapter Six?",
+      "likesCount": 4,
+      "createdAt": "2026-12-06T20:15:00Z",
+      "replies": []
+    },
+    {
+      "discussionId": 4,
+      "memberId": 4,
+      "meetingId": 4,
+      "topic": "Borges echoes in Echoes of Babel",
+      "message": "The descending limestone stairwells unmistakably nod to The Library of Babel, yet Solis turns infinity into something deeply personal.",
+      "likesCount": 9,
+      "createdAt": "2026-11-23T11:30:00Z",
+      "replies": [
+        {
+          "replyId": 3,
+          "memberId": 1,
+          "replyText": "That shift from cosmic dread to intimate grief is what made Chapter Nine unforgettable.",
+          "createdAt": "2026-11-23T13:10:00Z"
+        }
+      ]
+    }
+  ],
+  "readingActivities": [
+    {
+      "activityId": 1,
+      "memberId": 1,
+      "bookId": 1,
+      "pagesRead": 240,
+      "status": "Currently Reading",
+      "notes": "Annotated the conservatory sketches in Chapter 7.",
+      "updatedAt": "2026-12-10T16:15:00Z"
+    },
+    {
+      "activityId": 2,
+      "memberId": 2,
+      "bookId": 3,
+      "pagesRead": 315,
+      "status": "Currently Reading",
+      "notes": "Mapping the route along the 42nd parallel.",
+      "updatedAt": "2026-12-09T21:00:00Z"
+    },
+    {
+      "activityId": 3,
+      "memberId": 3,
+      "bookId": 4,
+      "pagesRead": 224,
+      "status": "Completed",
+      "notes": "Favorite essay: October Ginkgo.",
+      "updatedAt": "2026-12-04T11:45:00Z"
+    },
+    {
+      "activityId": 4,
+      "memberId": 4,
+      "bookId": 2,
+      "pagesRead": 296,
+      "status": "Completed",
+      "notes": "Re-read the final staircase epilogue twice.",
+      "updatedAt": "2026-11-24T09:30:00Z"
+    },
+    {
+      "activityId": 5,
+      "memberId": 5,
+      "bookId": 6,
+      "pagesRead": 254,
+      "status": "Completed",
+      "notes": "Notes prepared on the third movement motif.",
+      "updatedAt": "2026-11-18T18:00:00Z"
+    }
+  ]
+}

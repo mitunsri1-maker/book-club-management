@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bookverse.controller.SettingsController"
+      spacing="20">
+
+    <VBox spacing="12" HBox.hgrow="ALWAYS" styleClass="card">
+        <Label text="Profile Settings" styleClass="section-heading"/>
+        <TextField fx:id="fullNameField" promptText="Full Name"/>
+        <TextField fx:id="phoneField" promptText="Phone Number"/>
+        <TextArea fx:id="bioArea" promptText="About you &amp; reading interests" prefRowCount="4" wrapText="true"/>
+        <Button text="Save Profile" onAction="#handleSaveProfile" styleClass="primary-btn"/>
+    </VBox>
+
+    <VBox spacing="14" HBox.hgrow="ALWAYS">
+        <VBox spacing="12" styleClass="card">
+            <Label text="Security &amp; Password" styleClass="section-heading"/>
+            <PasswordField fx:id="currentPasswordField" promptText="Current Password"/>
+            <PasswordField fx:id="newPasswordField" promptText="New Password (min. 6 chars)"/>
+            <Button text="Update Password" onAction="#handleChangePassword" styleClass="primary-btn"/>
+        </VBox>
+
+        <VBox spacing="10" styleClass="card">
+            <Label text="MySQL JDBC Diagnostics" styleClass="section-heading"/>
+            <Label fx:id="dbStatusLabel" text="Checking database..." styleClass="mono-meta" wrapText="true"/>
+            <Button text="Test Database Connection" onAction="#handleTestConnection" styleClass="secondary-btn"/>
+        </VBox>
+    </VBox>
+</HBox>

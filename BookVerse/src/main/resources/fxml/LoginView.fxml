@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.bookverse.controller.LoginController"
+           style="-fx-background-color: #0D1117;">
+
+    <HBox alignment="CENTER" spacing="48" maxWidth="960" maxHeight="560" styleClass="card">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+        <!-- Editorial Left Showcase -->
+        <VBox spacing="16" prefWidth="390" alignment="CENTER_LEFT">
+            <Label text="BOOKVERSE" styleClass="brand-title"/>
+            <Label text="Discover Books. Share Ideas. Build Communities." styleClass="brand-tagline" wrapText="true"/>
+            <Separator opacity="0.15"/>
+            <Label text="An intimate salon for thoughtful readers—curate club selections, schedule literary evenings, and trace every thread in our community archive."
+                   wrapText="true" styleClass="item-meta"/>
+            <Label text="Default Admin: admin@bookverse.club  /  BookVerse2026!" styleClass="mono-meta" wrapText="true"/>
+        </VBox>
+
+        <!-- Right Authentication Forms -->
+        <StackPane prefWidth="400">
+            <!-- Sign In Form -->
+            <VBox fx:id="loginFormBox" spacing="14" alignment="CENTER_LEFT">
+                <Label text="Sign in to your club" styleClass="section-heading"/>
+
+                <VBox spacing="6">
+                    <Label text="Email Address" styleClass="kpi-label"/>
+                    <TextField fx:id="emailField" promptText="elena@bookverse.club"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Password" styleClass="kpi-label"/>
+                    <HBox spacing="8">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="passwordField" promptText="Enter password"/>
+                            <TextField fx:id="visiblePasswordField" promptText="Enter password"/>
+                        </StackPane>
+                        <Button fx:id="togglePasswordBtn" text="Show" onAction="#handleTogglePassword" styleClass="secondary-btn"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+                <Button text="Enter BookVerse" onAction="#handleLogin" maxWidth="Infinity" styleClass="primary-btn"/>
+                <HBox alignment="CENTER_LEFT" spacing="6">
+                    <Label text="New to the reading salon?" styleClass="item-meta"/>
+                    <Button text="Create member account" onAction="#switchToRegister" styleClass="link-btn"/>
+                </HBox>
+            </VBox>
+
+            <!-- Register Form -->
+            <VBox fx:id="registerFormBox" spacing="12" alignment="CENTER_LEFT">
+                <Label text="Join BookVerse" styleClass="section-heading"/>
+                <TextField fx:id="regNameField" promptText="Full Name"/>
+                <TextField fx:id="regEmailField" promptText="Email Address"/>
+                <TextField fx:id="regPhoneField" promptText="Phone Number (optional)"/>
+                <PasswordField fx:id="regPasswordField" promptText="Password (min. 6 characters)"/>
+                <Button text="Register &amp; Enter" onAction="#handleRegister" maxWidth="Infinity" styleClass="primary-btn"/>
+                <Button text="Back to Sign In" onAction="#switchToLogin" styleClass="link-btn"/>
+            </VBox>
+        </StackPane>
+    </HBox>
+</StackPane>

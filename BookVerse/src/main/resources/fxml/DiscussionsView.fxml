@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bookverse.controller.DiscussionController"
+      spacing="20">
+
+    <!-- Left Discussion Feed & Singly Linked List Summary -->
+    <VBox spacing="14" HBox.hgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Discussion Room" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search linked list nodes..." prefWidth="260" onKeyReleased="#handleSearch"/>
+        </HBox>
+
+        <VBox styleClass="card" spacing="6">
+            <Label text="Custom Singly Linked List (DiscussionLinkedList.java)" styleClass="book-status-text"/>
+            <Label fx:id="linkedListSummaryLabel" text="Head -> null" styleClass="mono-meta" wrapText="true"/>
+        </VBox>
+
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+            <VBox fx:id="discussionsFeedBox" spacing="14"/>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Right Composer -->
+    <VBox spacing="12" prefWidth="340" styleClass="card">
+        <Label text="Start New Discussion" styleClass="section-heading"/>
+        <Label text="Linked Meeting" styleClass="kpi-label"/>
+        <ComboBox fx:id="meetingCombo" maxWidth="Infinity"/>
+        <TextField fx:id="topicField" promptText="Discussion Topic"/>
+        <TextArea fx:id="messageArea" promptText="Share your literary interpretation or question..." prefRowCount="6" wrapText="true"/>
+        <CheckBox fx:id="insertBeginningCheck" text="Insert at Head (insertAtBeginning)" selected="true"/>
+        <Button text="Publish to Linked List &amp; MySQL" onAction="#handlePostDiscussion" maxWidth="Infinity" styleClass="primary-btn"/>
+    </VBox>
+</HBox>

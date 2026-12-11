@@ -1,0 +1,6 @@
+{
+  "name": "BookVerse",
+  "description": "Discover Books. Share Ideas. Build Communities. A curated editorial book club community management platform with JavaFX Maven source and interactive workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

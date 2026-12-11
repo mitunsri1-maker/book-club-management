@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bookverse.controller.BookController"
+      spacing="20">
+
+    <!-- Left Book Gallery -->
+    <VBox spacing="14" HBox.hgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Book Catalogue" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search title, author, ISBN..." prefWidth="210" onKeyReleased="#handleFilter"/>
+            <ComboBox fx:id="genreFilterCombo" prefWidth="140" onAction="#handleFilter"/>
+            <ComboBox fx:id="statusFilterCombo" prefWidth="150" onAction="#handleFilter"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+            <FlowPane fx:id="booksGalleryPane" hgap="16" vgap="16"/>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Right Book Editor -->
+    <VBox spacing="10" prefWidth="330" styleClass="card">
+        <Label text="Book Details" styleClass="section-heading"/>
+        <TextField fx:id="titleField" promptText="Book Title"/>
+        <TextField fx:id="authorField" promptText="Author"/>
+        <TextField fx:id="genreField" promptText="Genre"/>
+        <TextField fx:id="isbnField" promptText="ISBN-13"/>
+        <HBox spacing="10">
+            <TextField fx:id="yearField" promptText="Year" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="pagesField" promptText="Pages" HBox.hgrow="ALWAYS"/>
+        </HBox>
+        <TextField fx:id="coverImageField" promptText="Cover image path or URL"/>
+        <ComboBox fx:id="readingStatusCombo" maxWidth="Infinity"/>
+        <TextArea fx:id="descriptionArea" promptText="Editorial synopsis..." prefRowCount="4" wrapText="true"/>
+
+        <HBox spacing="8">
+            <Button text="Save Book" onAction="#handleSaveBook" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="primary-btn"/>
+            <Button text="Delete" onAction="#handleDeleteBook" styleClass="danger-btn"/>
+        </HBox>
+        <Button text="New Book Entry" onAction="#handleClearForm" maxWidth="Infinity" styleClass="secondary-btn"/>
+    </VBox>
+</HBox>

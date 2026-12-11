@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bookverse.controller.DashboardController"
+            fitToWidth="true">
+
+    <VBox spacing="22">
+        <VBox spacing="4">
+            <Label fx:id="welcomeTitleLabel" text="Welcome back" styleClass="page-title"/>
+            <Label text="Live overview synchronized with MySQL club records." styleClass="item-meta"/>
+        </VBox>
+
+        <!-- 4 KPI Stat Cards -->
+        <HBox spacing="16">
+            <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="Total Members" styleClass="kpi-label"/>
+                <Label fx:id="totalMembersLabel" text="0" styleClass="kpi-number"/>
+                <Label fx:id="activeMembersLabel" text="0 active" styleClass="kpi-sub"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="Curated Catalogue" styleClass="kpi-label"/>
+                <Label fx:id="totalBooksLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Club selections" styleClass="kpi-sub"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="Upcoming Meetings" styleClass="kpi-label"/>
+                <Label fx:id="upcomingMeetingsLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Scheduled salons" styleClass="kpi-sub"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="Discussions" styleClass="kpi-label"/>
+                <Label fx:id="totalDiscussionsLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Linked list nodes" styleClass="kpi-sub"/>
+            </VBox>
+        </HBox>
+
+        <!-- Featured Selection + Genre Chart -->
+        <HBox spacing="16">
+            <VBox spacing="10" prefWidth="480" styleClass="card">
+                <Label text="Featured Club Selection" styleClass="book-status-text"/>
+                <Label fx:id="featuredBookTitle" text="Loading selection..." styleClass="section-heading" wrapText="true"/>
+                <Label fx:id="featuredBookMeta" text="" styleClass="item-meta"/>
+                <Label fx:id="featuredBookDesc" text="" wrapText="true" styleClass="discussion-body"/>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="Catalogue by Genre" styleClass="section-heading"/>
+                <BarChart fx:id="genreBarChart" prefHeight="220" legendVisible="false">
+                    <xAxis><CategoryAxis label="Genre"/></xAxis>
+                    <yAxis><NumberAxis label="Titles"/></yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <!-- Upcoming Meetings, Recent Discussions, Most Active Members -->
+        <HBox spacing="16">
+            <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="Upcoming Meetings" styleClass="section-heading"/>
+                <VBox fx:id="upcomingMeetingsBox" spacing="8"/>
+            </VBox>
+            <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="Recent Discussions" styleClass="section-heading"/>
+                <VBox fx:id="recentDiscussionsBox" spacing="8"/>
+            </VBox>
+            <VBox spacing="10" prefWidth="280" styleClass="card">
+                <Label text="Most Active Members" styleClass="section-heading"/>
+                <VBox fx:id="activeMembersBox" spacing="6"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

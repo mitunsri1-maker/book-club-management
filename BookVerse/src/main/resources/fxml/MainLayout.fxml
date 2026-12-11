@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bookverse.controller.MainLayoutController"
+            style="-fx-background-color: #0D1117;">
+
+    <!-- Left Editorial Sidebar -->
+    <left>
+        <VBox prefWidth="248" spacing="8" styleClass="sidebar">
+            <VBox spacing="4" style="-fx-padding: 0 0 18 8;">
+                <Label text="BookVerse" styleClass="brand-title"/>
+                <Label text="Reading Community" styleClass="brand-tagline"/>
+            </VBox>
+
+            <Button fx:id="navDashboard" text="Dashboard" onAction="#showDashboard" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button fx:id="navMembers" text="Members" onAction="#showMembers" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button fx:id="navBooks" text="Books" onAction="#showBooks" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button fx:id="navMeetings" text="Meetings" onAction="#showMeetings" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button fx:id="navDiscussions" text="Discussions" onAction="#showDiscussions" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button fx:id="navReadingActivity" text="Reading Activity" onAction="#showReadingActivity" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button fx:id="navReports" text="Reports" onAction="#showReports" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button fx:id="navSettings" text="Settings" onAction="#showSettings" maxWidth="Infinity" styleClass="nav-btn"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator opacity="0.12"/>
+            <Button text="Logout" onAction="#handleLogout" maxWidth="Infinity" styleClass="nav-btn"/>
+        </VBox>
+    </left>
+
+    <!-- Main Workspace -->
+    <center>
+        <VBox>
+            <!-- Top Navigation Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="18" styleClass="topbar">
+                <Label fx:id="breadcrumbLabel" text="BookVerse  /  Dashboard" styleClass="breadcrumb-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="globalSearchField" promptText="Search books, authors..." prefWidth="260" onAction="#handleGlobalSearch"/>
+                <HBox alignment="CENTER" spacing="10">
+                    <Label fx:id="avatarInitialsLabel" text="BV" styleClass="avatar-circle"/>
+                    <VBox spacing="1">
+                        <Label fx:id="userNameLabel" text="Member" styleClass="item-title"/>
+                        <Label fx:id="userRoleLabel" text="MEMBER" styleClass="kpi-label"/>
+                    </VBox>
+                </HBox>
+            </HBox>
+
+            <!-- Dynamic Content Viewport -->
+            <StackPane fx:id="contentContainer" VBox.vgrow="ALWAYS" style="-fx-padding: 26;"/>
+        </VBox>
+    </center>
+</BorderPane>
